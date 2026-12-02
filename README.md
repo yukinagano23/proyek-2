@@ -281,7 +281,3 @@ Keterbatasan yang ada pada versi saat ini:
 - [ ] Akun opsional untuk sinkronisasi daftar antarperangkat
 - [ ] Pengujian otomatis (unit test untuk logika roda dan penyimpanan, serta uji end-to-end) dan CI
 - [ ] Audit aksesibilitas menyeluruh dengan pembaca layar
-
-## Lisensi
-
-Tentukan lisensi sesuai kebutuhan proyek (misalnya MIT) dan tambahkan berkas `LICENSE` di folder ini.
