@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b4bff">
+  <title>Random Decision Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#wheel-card">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#4636e0"/>
+        <path d="M24 24V4a20 20 0 0 1 20 20z" fill="#ff6b6b"/>
+        <path d="M24 24h20a20 20 0 0 1-20 20z" fill="#ffd43b"/>
+        <path d="M24 24v20A20 20 0 0 1 4 24z" fill="#38d9a9"/>
+        <path d="M24 24H4A20 20 0 0 1 24 4z" fill="#748ffc"/>
+        <circle cx="24" cy="24" r="6" fill="#fff"/>
+        <circle cx="24" cy="24" r="2.5" fill="#5b4bff"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Random Decision Maker</strong>
+        <small>Bingung pilih apa? Biar roda yang menentukan!</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="nav-link is-active" href="#wheel-card" data-nav>Putar Roda</a>
+      <a class="nav-link" href="#options-card" data-nav>Daftar Pilihan</a>
+      <span class="avatar" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="layout">
+  <fieldset class="reset" id="controls">
+    <div class="col-left">
+      <section class="card options-card" id="options-card" aria-labelledby="options-title">
+        <div class="card-head">
+          <h2 id="options-title">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h.01M8 15h.01M12 9h5M12 15h5"/></svg>
+            Daftar Pilihan
+          </h2>
+          <span class="badge" id="count-badge">0 pilihan</span>
+        </div>
+
+        <form class="option-form" id="option-form" novalidate>
+          <label class="sr-only" for="option-input">Tambah pilihan</label>
+          <input id="option-input" type="text" maxlength="40" autocomplete="off"
+                 placeholder="Tulis pilihan, contoh: Nasi Goreng" aria-describedby="option-error">
+          <button type="submit" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah
+          </button>
+        </form>
+
+        <p class="field-error" id="option-error" role="alert" hidden>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          Pilihan tidak boleh kosong
+        </p>
+
+        <ul class="option-list" id="option-list"></ul>
+        <p class="list-empty" id="list-empty" hidden>Belum ada pilihan. Tulis di kolom atas atau pakai inspirasi cepat.</p>
+
+        <div class="card-foot">
+          <button type="button" class="text-btn danger" id="btn-clear">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6M14 11v6"/></svg>Hapus semua
+          </button>
+          <span class="autosave">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Auto-save aktif
+          </span>
+        </div>
+      </section>
+
+      <section class="inspire" aria-labelledby="inspire-title">
+        <h3 id="inspire-title">Inspirasi Cepat</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-preset="makan"><span aria-hidden="true">🍱</span>Makan Siang</button>
+          <button type="button" class="chip" data-preset="ngopi"><span aria-hidden="true">☕</span>Ngopi Sore</button>
+          <button type="button" class="chip" data-preset="liburan"><span aria-hidden="true">🏖️</span>Liburan</button>
+        </div>
+      </section>
+    </div>
+  </fieldset>
+
+  <section class="card wheel-card" id="wheel-card" aria-label="Roda pilihan">
+    <div class="wheel" id="wheel">
+      <canvas id="wheel-canvas" role="img" aria-label="Roda pilihan belum berisi cukup opsi"></canvas>
+
+      <div class="wheel-empty" id="wheel-empty">
+        <svg class="icon empty-icon" viewBox="0 0 24 24"><path d="M3 6h13M3 12h9M3 18h9M18 14v8M14 18h8"/></svg>
+        <div class="empty-text">
+          <strong id="empty-title">Pilihan Belum Cukup</strong>
+          <span>Tambahkan minimal 2 pilihan untuk mulai</span>
+        </div>
+      </div>
+
+      <div class="wheel-pointer" id="pointer" aria-hidden="true">
+        <svg viewBox="0 0 44 52"><path d="M22 50C22 50 3 28 3 17a19 19 0 0 1 38 0C41 28 22 50 22 50z" fill="#ffc93c" stroke="#5b4bff" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="17" r="5" fill="#5b4bff"/></svg>
+      </div>
+
+      <div class="wheel-hub" aria-hidden="true">
+        <span class="hub-core">
+          <svg viewBox="0 0 24 24"><path fill="#ffc93c" d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <button type="button" class="btn-spin" id="btn-spin" disabled>
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="2.6"/></svg>
+      <span id="spin-label">ACAK</span>
+    </button>
+    <p class="spin-hint" id="spin-hint" aria-live="polite">Tambahkan minimal 2 pilihan untuk mulai</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p>© <span id="year">2026</span> Random Decision Maker. Yuki Nagano. Dibuat untuk menyelesaikan kebimbangan secara ceria.</p>
+    <p class="tagline">Putar, Temukan, Rayakan!</p>
+  </div>
+</footer>
+
+<dialog class="result" id="result-dialog" aria-labelledby="result-label">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="result-body">
+    <span class="result-badge" aria-hidden="true">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+    </span>
+    <p class="result-label" id="result-label">Pilihan terpilih:</p>
+    <h2 class="result-name" id="result-name"></h2>
+    <div class="result-actions">
+      <button type="button" class="btn btn-primary" id="btn-again">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Putar Lagi
+      </button>
+      <button type="button" class="btn btn-soft" id="btn-close">Tutup</button>
+    </div>
+    <button type="button" class="text-btn muted" id="btn-remove">Hapus pilihan ini</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span>
+  <button type="button" class="toast-undo" id="toast-undo" hidden>Urungkan</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
