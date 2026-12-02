@@ -36,39 +36,36 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni**, tanpa framework, tanpa libr
 
 ## Screenshot
 
-Simpan gambar tangkapan layar di folder `screenshots/` dengan nama berikut agar tampil di bagian ini.
-
 ### Tampilan Awal (Desktop)
 
-![Tampilan awal dengan 5 pilihan contoh](screenshots/desktop-awal.png)
+<img width="1349" height="639" alt="gambar" src="https://github.com/user-attachments/assets/6646690d-1822-45b9-9546-b3f0f9b6aa0d" />
 
 Daftar pilihan di kiri, roda dan tombol ACAK di kanan, dengan 5 pilihan contoh.
 
 ### Pilihan Belum Cukup
 
-![Kondisi pilihan kurang dari 2](screenshots/pilihan-belum-cukup.png)
+<img width="1351" height="641" alt="gambar" src="https://github.com/user-attachments/assets/e2e95a47-6747-4ceb-a719-6385ad989b4a" />
 
 Roda kosong, pesan "Pilihan Belum Cukup", dan tombol ACAK nonaktif.
 
 ### Roda Sedang Berputar
 
-![Roda sedang berputar](screenshots/roda-berputar.png)
+<img width="1352" height="638" alt="gambar" src="https://github.com/user-attachments/assets/56f9835d-1ae7-45f2-a907-5cdd4eb45732" />
 
 Tombol berubah menjadi "Memutar...", roda tampak blur gerak, dan seluruh form terkunci.
 
 ### Pop-up Hasil
 
-![Pop-up hasil pilihan](screenshots/popup-hasil.png)
+<img width="1350" height="640" alt="gambar" src="https://github.com/user-attachments/assets/a06478ec-b937-4b5d-9e53-09e6574b0f62" />
 
 Pemenang tampil besar bersama confetti dan tombol aksi.
 
 ### Tampilan Mobile
 
-![Tampilan mobile](screenshots/mobile.png)
+<img width="300" height="1103" alt="Tampilan mobile Random Decision Maker" src="https://github.com/user-attachments/assets/845de36a-41a9-4bd9-9356-8925c8da1e48" />
 
 Satu kolom: roda di atas, daftar pilihan di bawahnya.
 
-**Cara mengambil screenshot di Chrome/Edge:** buka DevTools (`F12`), aktifkan *Toggle device toolbar* (`Ctrl+Shift+M`) untuk ukuran mobile, tekan `Ctrl+Shift+P`, ketik `screenshot`, lalu pilih *Capture screenshot* atau *Capture full size screenshot*.
 
 ## Teknologi
 
